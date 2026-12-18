@@ -1,17 +1,18 @@
-// Grandma's Funniest One-Liner.
-// One text a grandma would send, at most 120 characters:
-// she learned to text, and Grandpa now gets buy-milk orders
-// from the other end of the couch, signed Love, Grandma.
-// Chosen from 320 screened concepts after 50 check rounds,
-// avoiding the crowded soup, casserole and bingo angles.
-// Final line is 113 characters, inside the 120 gate.
+// Fresh replacement, approved 2026-12-18. New scene: grandma has
+// discovered voice notes, and the evidence is in the chat history.
+// The count of failed attempts is the joke, told in her own voice.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const text =
-  "I finally learned to text, so now your grandfather gets 'buy milk' from the other end of the couch. Love, Grandma";
+const message =
+  "Your cousin taught me voice notes. This is my ninth. The first eight were just me asking if it was recording.";
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), text + "\n", "utf8");
-console.log(text);
+// Gate guard: one line, at most 120 characters.
+if (message.length > 120 || message.includes("\n")) {
+  throw new Error(`message is ${message.length} chars, outside the gate`);
+}
+
+const destination = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(destination, { recursive: true });
+writeFileSync(join(destination, "entry.txt"), message + "\n", "utf8");
+console.log(message);
